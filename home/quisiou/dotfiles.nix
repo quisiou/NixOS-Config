@@ -30,6 +30,11 @@
                     )
 
                     hl.unbind(Config.mainMod .. " + L")
+                    BIND(
+                        Config.mainMod .. " + CTRL + ALT + L",
+                        hl.dsp.exec_cmd("qs -c shell ipc call controlMenu lockSession"),
+                        { description = "[Session] Lock screen" }
+                    )
 
                     -- hyprtasking
                     BIND(

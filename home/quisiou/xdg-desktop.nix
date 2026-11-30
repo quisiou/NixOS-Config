@@ -66,6 +66,15 @@ in
                 Keywords = "system;process;task";
             };
         };
+        "python" = {
+            type = "Application";
+            name = "Python";
+            genericName = "Python program";
+            comment = "A python interactive shell";
+            icon = "${pkgs.papirus-icon-theme}/share/icons/Papirus/48x48/apps/python.svg";
+            exec = "kitty -e python";
+            terminal = true;
+        };
         "dolphin-emu" = {
             type = "Application";
             name = "Dolphin Emulator";
@@ -253,6 +262,11 @@ in
         "nvidia-settings" = {
             type = "Application";
             name = "NVIDIA X Server Settings";
+            noDisplay = true;
+        };
+        "org.pwmt.zathura" = {
+            type = "Application";
+            name = "Zathura";
             noDisplay = true;
         };
         uuctl = {
