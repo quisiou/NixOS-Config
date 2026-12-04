@@ -98,6 +98,7 @@
                     __GLX_VENDOR_LIBRARY_NAME = "nvidia";
                     __VK_LAYER_NV_optimus = "NVIDIA_only";
                     PROTON_ENABLE_WAYLAND = 1;
+                    DXVK_FRAME_RATE = 120;
                 };
                 wrappers = [ "gamemoderun" ];
             };
