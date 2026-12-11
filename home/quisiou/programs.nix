@@ -57,6 +57,16 @@ in
             enable = true;
             enableZshIntegration = true;
             nix-direnv.enable = true;
+            stdlib = ''
+                use_jupyter() {
+                    local name
+                    name="$(basename "$PWD" | tr 'A-Z' 'a-z')"
+                    export JUPYTER_PATH="$PWD/.venv/share/jupyter"
+                    if [ -x .venv/bin/python ] && [ ! -d ".venv/share/jupyter/kernels/$name" ]; then
+                        .venv/bin/python -m ipykernel install --prefix .venv --name "$name" >/dev/null 2>&1
+                    fi
+                }
+            '';
         };
         eza = {     ## ls, but better
             enable = true;
@@ -283,6 +293,11 @@ in
 
                 # Source main config
                 [ -f "$HOME/.config/zsh/main.zsh" ] && . "$HOME/.config/zsh/main.zsh"
+
+                # Fix Supr key inserting ~ instead
+                typeset -g -A key
+                key[Delete]="''${terminfo[kdch1]}"
+                [[ -n "''${key[Delete]}" ]] && bindkey -- "''${key[Delete]}" delete-char
 
                 # The fuck
                 eval "$(pay-respects zsh)"

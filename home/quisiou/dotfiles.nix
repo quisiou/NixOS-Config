@@ -214,6 +214,16 @@
                 ];
             };
             nvim = {
+                package = pkgs.neovim.override {
+                    withPython3 = true;
+                    extraPython3Packages = ps: with ps; [
+                        pynvim
+                        jupyter-client
+                        nbformat      # MoltenExportOutput / ImportOutput
+                        cairosvg      # SVG plots
+                        pyperclip
+                    ];
+                };
                 lockfile = "${config.home.homeDirectory}/Dotfiles/nvim/lazy-lock.json";
                 extraPackages = [
                     (pkgs.python3.withPackages (ps: with ps; [ jupytext pylatexenc ]))
